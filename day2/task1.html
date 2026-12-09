@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //TASK 1
+        var studentName = "Arun";
+
+        let score = 50;
+        score = 75;
+
+        const course = "JavaScript";
+
+        console.log(studentName);
+        console.log(score);
+        console.log(course);
+
+        course = "React";
+         
+        //TASK 2
+        function checkScope() {
+            if (true) {
+                var first = 10;
+                let second = 20;
+                const third = 30;
+            }
+
+            console.log(first);  // 10
+            console.log(second); // ReferenceError
+            console.log(third);  // ReferenceError
+        }
+
+        checkScope();
+
+        //TASK 3
+        let marks = 80;
+
+        function showMarks() {
+            let marks = 95;
+            console.log(marks);
+        }
+
+        showMarks();
+
+        console.log(marks);
+
+        //TASK 4
+        let mark = 65;
+        let status;
+
+        if (mark >= 50) {
+            status = "Pass";
+        } else {
+            status = "Fail";
+        }
+
+        console.log(status);
+
+        //TASK 5
+        function checkAge(age) {
+            if (age < 18) {
+                console.log("Not eligible");
+                return;
+            }
+
+            console.log("Eligible");
+        }
+
+        checkAge(16);
+        checkAge(21);
+
+        //TASK 6
+        function createCounter() {
+            let count = 10;
+
+                return function () {
+                        count++;
+                        console.log(count);
+                    };
+            }
+
+            let firstCounter = createCounter();
+            let secondCounter = createCounter();
+
+            firstCounter();
+            firstCounter();
+            secondCounter();
+            firstCounter();
+
+        //TASK 7
+        let total = 100;
+
+        total += 50;
+
+        console.log(total);
+
+        console.log(total++);
+        console.log(total);
+        console.log(++total);
+
+        //TASK 8
+        let result = true + 10;
+
+console.log(result);
+console.log(typeof result);
+
+result += "Ten";
+
+console.log(result);
+console.log(typeof result);
+
+//TASK 9
+
+let enteredPin = "1234";
+let savedPin = 1234;
+
+console.log(enteredPin == savedPin);
+
+console.log(enteredPin === savedPin);
+
+console.log(Number(enteredPin) === savedPin);
+
+//TASK 10
+
+            let values = [null, 0, "", "JavaScript"];
+
+for (let value of values) {
+    if (!value) {
+        console.log("Falsy");
+    } else {
+        console.log("Truthy");
+    }
+}
+
+    </script>
+</body>
+</html>
