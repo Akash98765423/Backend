@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let total = objarr.reduce((sum, course) => {
+    return sum + course.price;
+}, 0);
+
+let average = total / objarr.length;
+
+console.log("Total:", total);
+console.log("Average:", average);
+    </script>
+</body>
+</html>
