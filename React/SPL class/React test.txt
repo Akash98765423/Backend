@@ -1,0 +1,319 @@
+1. What is React, and why do we use it to build user interfaces?
+Answer:
+
+React is a JavaScript library used to build user interfaces (UI), especially for web applications.
+
+We use React because:
+- It allows us to create reusable components.
+- It makes UI development easier.
+- It updates the UI efficiently using the Virtual DOM.
+- It helps manage dynamic data.
+Example:
+function App() {
+  return <h1>Welcome to React</h1>;
+}
+
+
+Tanglish: React na JavaScript library. Website-la user interface create panna use pannuvom. Reusable components create pannalaam.
+2. What is JSX, and how do you display a JavaScript variable inside it?
+Answer:
+
+JSX stands for JavaScript XML. It allows us to write HTML-like syntax inside JavaScript.
+
+We use curly braces {} to display JavaScript variables inside JSX.
+
+Example:
+function App() {
+  const name = "Akash";
+
+  return <h1>Welcome {name}</h1>;
+}
+
+export default App;
+
+
+Output:
+Welcome Akash
+
+
+Tanglish: JSX na JavaScript-kulla HTML maathiri code write panradhu. JavaScript variable display panna {} use pannuvom.
+3. What is a React component? How does a function component differ from a class component?
+Answer:
+
+A component is a reusable piece of UI in React.
+
+There are two main types:
+
+Function Component:
+- Created using JavaScript functions.
+- Uses Hooks to manage state and lifecycle.
+function Welcome() {
+  return <h1>Welcome</h1>;
+}
+
+
+Class Component:
+- Created using ES6 classes.
+- Uses this.state and lifecycle methods.
+import React, { Component } from "react";
+
+class Welcome extends Component {
+  render() {
+    return <h1>Welcome</h1>;
+  }
+}
+
+
+Tanglish: Function component normal JavaScript function use pannum. Class component class keyword use panni create pannuvom. Modern React-la function components commonly use pannuvom.
+4. What is the difference between a default export and a named export when importing React components?
+Answer:
+
+Default Export:
+
+A file can have one default export. We can import it using any valid name.
+function Header() {
+  return <h1>Header</h1>;
+}
+
+export default Header;
+
+
+Import:
+import Header from "./Header";
+
+
+Named Export:
+
+A file can have multiple named exports. We must use the same exported name inside curly braces.
+export function Header() {
+  return <h1>Header</h1>;
+}
+
+export function Footer() {
+  return <h1>Footer</h1>;
+}
+
+
+Import:
+import { Header, Footer } from "./Header";
+
+
+Tanglish: Default export-ku import pannumbodhu curly braces thevai illa. Named export-ku curly braces use pannanum.
+5. What are props, and how do you pass a product object from App to ProductCard?
+Answer:
+
+Props are used to pass data from a parent component to a child component.
+
+App.jsx
+import ProductCard from "./ProductCard";
+
+function App() {
+  const product = {
+    name: "Laptop",
+    price: 50000
+  };
+
+  return <ProductCard product={product} />;
+}
+
+export default App;
+
+
+ProductCard.jsx
+function ProductCard({ product }) {
+  return (
+    <div>
+      <h2>{product.name}</h2>
+      <p>Price: ₹{product.price}</p>
+    </div>
+  );
+}
+
+export default ProductCard;
+
+
+Tanglish: Props use panni parent component-la irundhu child component-ku data pass pannalaam.
+6. What is props.children, and when would you use it in a reusable Card component?
+Answer:
+
+props.children is used to access the content placed between the opening and closing tags of a component.
+
+Card.jsx
+function Card({ title, children }) {
+  return (
+    <div className="border rounded-lg p-4 shadow-md">
+      <h2>{title}</h2>
+      {children}
+    </div>
+  );
+}
+
+export default Card;
+
+
+App.jsx
+import Card from "./Card";
+
+function App() {
+  return (
+    <>
+      <Card title="Student Details">
+        <p>Name: Akash</p>
+        <p>Course: BCA</p>
+      </Card>
+
+      <Card title="Class Timing">
+        <p>12 PM to 2 PM</p>
+      </Card>
+    </>
+  );
+}
+
+export default App;
+
+
+Tanglish: Children na component-kulla pass panra content. Same Card component-ah different content-ku reuse pannalaam.
+7. What is the difference between props and state in React?
+Answer:
+Props	State
+Passed from parent to child	Managed inside a component
+Read-only	Can be updated
+Used to pass data	Used to manage changing data
+Cannot be directly modified by child	Updated using setter functions
+Props example:
+function Welcome({ name }) {
+  return <h1>Hello {name}</h1>;
+}
+
+
+State example:
+import { useState } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <>
+      <h1>{count}</h1>
+      <button onClick={() => setCount(count + 1)}>
+        Increase
+      </button>
+    </>
+  );
+}
+
+export default Counter;
+
+
+Tanglish: Props parent-la irundhu data receive pannum. State component-oda own data-ah manage pannum. State change aana UI update aagum.
+8. How would you render an array of product objects as cards with images using map()?
+Answer:
+
+We use the JavaScript map() method to loop through an array and render each product as a card.
+
+App.jsx
+function App() {
+  const products = [
+    {
+      id: 1,
+      name: "Laptop",
+      price: 50000,
+      image: "https://via.placeholder.com/150"
+    },
+    {
+      id: 2,
+      name: "Mobile",
+      price: 20000,
+      image: "https://via.placeholder.com/150"
+    },
+    {
+      id: 3,
+      name: "Headphones",
+      price: 2000,
+      image: "https://via.placeholder.com/150"
+    }
+  ];
+
+  return (
+    <div className="flex gap-4">
+      {products.map((product) => (
+        <div key={product.id} className="border p-4">
+          <img
+            src={product.image}
+            alt={product.name}
+          />
+
+          <h2>{product.name}</h2>
+          <p>₹{product.price}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default App;
+
+
+Tanglish: map() use panni array-la irukkura ovvoru product-um separate card-ah display pannalaam.
+9. Why does React need a key when rendering a list, and why is a product ID usually a better key than the array index?
+Answer:
+
+React uses keys to identify which list items have changed, been added, or removed.
+
+Product ID is better because:
+- It is unique.
+- It stays the same when the list order changes.
+- It helps React identify the correct item.
+Example:
+{products.map((product) => (
+  <h2 key={product.id}>
+    {product.name}
+  </h2>
+))}
+
+
+Avoid using array index when list items can be reordered, inserted or deleted.
+
+Tanglish: Key na ovvoru item-um identify panna use pannuvom. Product ID unique-ah irukkum. So index vida ID better.
+10. If a wrapper component updates its own state, when can React skip re-rendering the component passed through children?
+Answer:
+
+React can skip re-rendering a child component when:
+1. The child is passed through children.
+2. The wrapper updates its own state.
+3. The children reference remains unchanged.
+4. React can reuse the existing children without rendering them again.
+Example:
+import { useState } from "react";
+
+function Wrapper({ children }) {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <h2>Count: {count}</h2>
+
+      <button onClick={() => setCount(count + 1)}>
+        Increase
+      </button>
+
+      {children}
+    </div>
+  );
+}
+
+function Child() {
+  console.log("Child Rendered");
+
+  return <h2>Hello React</h2>;
+}
+
+function App() {
+  return (
+    <Wrapper>
+      <Child />
+    </Wrapper>
+  );
+}
+
+export default App;
